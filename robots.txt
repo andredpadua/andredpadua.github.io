@@ -3,3 +3,15 @@ Allow: /
 
 Sitemap: https://andredpadua.github.io/sitemap.xml
 Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-lavras/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-de-minas-gerais/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-belo-horizonte/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-betim/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-contagem/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-divinopolis/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-formiga/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-governador-valadares/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-juiz-de-fora/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-montes-claros/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-ribeirao-das-neves/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-uberaba/noticias/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-uberlandia/noticias/sitemap.xml
