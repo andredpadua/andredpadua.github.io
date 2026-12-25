@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://andredpadua.github.io/sitemap.xml
+Sitemap: https://andredpadua.github.io/observatorio-da-politica-em-lavras/noticias/sitemap.xml
