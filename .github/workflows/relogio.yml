@@ -54,7 +54,7 @@ jobs:
           while [ $SECONDS -lt $fim ]; do
             agora=$(date +%s)
             sleep $(( 1800 - (agora - 300) % 1800 ))
-            [ "$(date +%-H)" -ge 7 ] && chamar
+            if [ "$(date +%-H)" -ge 7 ]; then chamar; fi
           done
 
       - name: Chamar o próximo relógio
