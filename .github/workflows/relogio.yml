@@ -1,0 +1,64 @@
+# Relógio do robô: chama, de meia em meia hora, o robô do repositório robo-facebook.
+#
+# O agendamento do GitHub ("schedule") quase não dispara nestes repositórios. Por isso uma
+# execução fica no ar por cerca de 5h30 e, ao terminar, chama a próxima. O schedule fica só
+# como reserva, para religar o relógio se ele cair.
+#
+# Segredo: ROBO_RELOGIO, uma chave do GitHub que só pode iniciar tarefas no repositório robo-facebook.
+name: Relógio do robô
+
+on:
+  workflow_dispatch:
+    inputs:
+      sucessor:
+        description: "Chamado pelo relógio anterior"
+        default: "nao"
+  schedule:
+    - cron: "13,43 * * * *"
+  push:
+    branches: [main]
+    paths: [.github/workflows/relogio.yml]
+
+permissions:
+  actions: write
+
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Já existe um relógio rodando?
+        id: vivo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=0
+          if [ "${{ inputs.sucessor }}" != sim ]; then
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/relogio.yml/runs?status=in_progress" --jq "[.workflow_runs[]|select(.id != $GITHUB_RUN_ID)]|length")
+          fi
+          echo "outros=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Chamar o robô aos 5 e aos 35 minutos, das 7h às 23h59
+        if: steps.vivo.outputs.outros == '0'
+        env:
+          GH_TOKEN: ${{ secrets.ROBO_RELOGIO }}
+          TZ: America/Sao_Paulo
+        run: |
+          [ -n "$GH_TOKEN" ] || { echo "::error::falta o segredo ROBO_RELOGIO"; exit 1; }
+          chamar() {
+            gh api -X POST repos/andredpadua/robo-facebook/actions/workflows/robo.yml/dispatches -f ref=main > /dev/null \
+              && echo "$(date +%H:%M) robô chamado" || echo "::warning::$(date +%H:%M) não consegui chamar o robô"
+          }
+          fim=$((SECONDS + 330 * 60))
+          [ "${{ inputs.sucessor }}" = sim ] || chamar
+          while [ $SECONDS -lt $fim ]; do
+            agora=$(date +%s)
+            sleep $(( 1800 - (agora - 300) % 1800 ))
+            [ "$(date +%-H)" -ge 7 ] && chamar
+          done
+
+      - name: Chamar o próximo relógio
+        if: ${{ !cancelled() && success() && steps.vivo.outputs.outros == '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run relogio.yml -R "$GITHUB_REPOSITORY" --ref main -f sucessor=sim
