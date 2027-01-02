@@ -1,7 +1,7 @@
 # Relógio do robô: chama, de meia em meia hora, o robô do repositório robo-facebook.
 #
 # O agendamento do GitHub ("schedule") quase não dispara nestes repositórios. Por isso uma
-# execução fica no ar por cerca de 5h30 e, ao terminar, chama a próxima. O schedule fica só
+# execução fica no ar entre 5h e 5h30 e, ao terminar, chama a próxima. O schedule fica só
 # como reserva, para religar o relógio se ele cair.
 #
 # Segredo: ROBO_RELOGIO, uma chave do GitHub que só pode iniciar tarefas no repositório robo-facebook.
@@ -49,7 +49,8 @@ jobs:
             gh api -X POST repos/andredpadua/robo-facebook/actions/workflows/robo.yml/dispatches -f ref=main > /dev/null \
               && echo "$(date +%H:%M) robô chamado" || echo "::warning::$(date +%H:%M) não consegui chamar o robô"
           }
-          fim=$((SECONDS + 330 * 60))
+          # A última espera pode passar do fim em até 30 min: 300 + 30 cabe no limite de 355.
+          fim=$((SECONDS + 300 * 60))
           [ "${{ inputs.sucessor }}" = sim ] || chamar
           while [ $SECONDS -lt $fim ]; do
             agora=$(date +%s)
